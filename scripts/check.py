@@ -132,6 +132,18 @@ expected = {'ad.doubleclick.net': '广告过滤', 'aax.amazon-adsystem.com': '�
             'api6-normal-lf.amemv.com': 'DIRECT',
             'p11-sign.douyinpic.com': 'DIRECT',
             'ecom-normal-m.ecombdapi.com': 'DIRECT'}
+# Regression cases from connection logs (2026-12-03 to 2026-12-05).
+expected.update({
+    'googleads.g.doubleclick-cn.net': '广告过滤',
+    'pagead2.googlesyndication-cn.com': '广告过滤',
+    'lh3.googleadsserving.cn': '广告过滤',
+    'imap.qq.com': 'DIRECT',
+    'edith.xiaohongshu.com': 'DIRECT',
+    'sns-na-i2.xhscdn.com': 'DIRECT',
+    'api5-normal-lf.doubao.com': 'DIRECT',
+    'p0.meituan.net': 'DIRECT',
+    'api100-eeft-security-quic-v6-lf.larkoffice.com': 'DIRECT',
+})
 for host, policy in expected.items():
     assert domain_policy(host) == policy, (host, policy, domain_policy(host))
 for host in ['www.azabu-u.ac.jp', 'www.nichibenren.or.jp', 'www.jungle.cn']:
